@@ -1,0 +1,26 @@
+# Google Cloud Credentials
+google-cloud-credentials.json
+*.json
+
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Audio files
+*.wav
+*.mp3
+*.webm
+/tmp/voice_interviews/
+
+# Logs
+*.log
+logs/

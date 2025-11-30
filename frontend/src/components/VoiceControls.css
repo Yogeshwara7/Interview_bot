@@ -1,0 +1,636 @@
+/* VoiceControls Component Styles */
+
+.voice-controls {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 16px 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Mode Selector */
+.voice-controls__mode {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.voice-controls__mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  min-width: 140px;
+}
+
+.voice-controls__mode-btn:hover {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.voice-controls__mode-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.voice-controls__mode-icon {
+  font-size: 16px;
+}
+
+.voice-controls__mode-label {
+  flex: 1;
+  text-align: left;
+}
+
+.voice-controls__mode-arrow {
+  font-size: 12px;
+  color: #6c757d;
+}
+
+.voice-controls__mode-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  margin-top: 4px;
+}
+
+.voice-controls__mode-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.voice-controls__mode-option:hover {
+  background: #f8f9fa;
+}
+
+.voice-controls__mode-option.active {
+  background: #e3f2fd;
+  color: #1976d2;
+  font-weight: 500;
+}
+
+.voice-controls__mode-option:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.voice-controls__mode-option:last-child {
+  border-radius: 0 0 8px 8px;
+}
+
+/* Voice Section */
+.voice-controls__voice-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Recording Controls */
+.voice-controls__recording {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.voice-controls__record-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: #ffffff;
+  border: 2px solid #dee2e6;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  min-width: 120px;
+  justify-content: center;
+}
+
+.voice-controls__record-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.voice-controls__record-btn--recording {
+  background: #dc3545;
+  border-color: #dc3545;
+  color: white;
+  animation: pulse 2s infinite;
+}
+
+.voice-controls__record-btn--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.voice-controls__record-btn--processing {
+  background: #ffc107;
+  border-color: #ffc107;
+  color: #212529;
+}
+
+.voice-controls__record-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.voice-controls__mic-icon {
+  font-size: 20px;
+}
+
+.voice-controls__stop-icon {
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 2px;
+}
+
+.voice-controls__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #212529;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Audio Level Indicator */
+.voice-controls__audio-level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.voice-controls__audio-level-bg {
+  flex: 1;
+  height: 8px;
+  background: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.voice-controls__audio-level-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #28a745 0%, #ffc107 70%, #dc3545 100%);
+  border-radius: 4px;
+  transition: width 0.1s ease;
+  width: 0%;
+}
+
+.voice-controls__audio-level-label {
+  font-size: 12px;
+  color: #6c757d;
+  white-space: nowrap;
+}
+
+/* Playback Controls */
+.voice-controls__playback {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.voice-controls__replay-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.voice-controls__replay-btn:hover {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.voice-controls__replay-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.voice-controls__replay-icon {
+  font-size: 16px;
+}
+
+/* Volume Control */
+.voice-controls__volume {
+  display: flex;
+  align-items: center;
+}
+
+.voice-controls__volume-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #495057;
+}
+
+.voice-controls__volume-icon {
+  font-size: 16px;
+}
+
+.voice-controls__volume-slider {
+  width: 80px;
+  height: 4px;
+  background: #dee2e6;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.voice-controls__volume-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #007bff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.voice-controls__volume-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #007bff;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+.voice-controls__volume-value {
+  font-size: 12px;
+  color: #6c757d;
+  min-width: 35px;
+  text-align: right;
+}
+
+/* Status Indicators */
+.voice-controls__status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.voice-controls__status-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.voice-controls__status-item--playing {
+  background: #d4edda;
+  color: #155724;
+}
+
+.voice-controls__status-item--recording {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.voice-controls__status-item--processing {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.voice-controls__status-icon {
+  font-size: 14px;
+}
+
+.voice-controls__status-icon--pulse {
+  animation: pulse 1.5s infinite;
+}
+
+/* Transcript Display */
+.voice-controls__transcript {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.voice-controls__transcript-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.voice-controls__transcript-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #495057;
+}
+
+.voice-controls__confidence {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.voice-controls__transcript-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #212529;
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 6px;
+  border-left: 3px solid #007bff;
+}
+
+/* Help Text */
+.voice-controls__help {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e9ecef;
+}
+
+.voice-controls__help-text {
+  font-size: 13px;
+  color: #6c757d;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Animations */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .voice-controls {
+    padding: 16px;
+  }
+
+  .voice-controls__recording {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .voice-controls__audio-level {
+    min-width: auto;
+  }
+
+  .voice-controls__playback {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .voice-controls__volume-label {
+    justify-content: space-between;
+  }
+
+  .voice-controls__volume-slider {
+    flex: 1;
+    margin: 0 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .voice-controls__record-btn {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .voice-controls__status {
+    justify-content: center;
+  }
+
+  .voice-controls__transcript-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}/* Acce
+ssibility styles */
+.voice-controls__accessibility {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.voice-controls__accessibility-btn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.voice-controls__accessibility-btn:hover {
+  background: #2563eb;
+}
+
+.voice-controls__accessibility-btn:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+.high-contrast .voice-controls {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.high-contrast .voice-controls__mode-btn,
+.high-contrast .voice-controls__record-btn,
+.high-contrast .voice-controls__replay-btn {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.high-contrast .voice-controls__mode-btn:hover,
+.high-contrast .voice-controls__record-btn:hover,
+.high-contrast .voice-controls__replay-btn:hover {
+  background: #333333;
+}
+
+.high-contrast .voice-controls__transcript {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.high-contrast .voice-controls__help {
+  background: #000000;
+  color: #ffffff;
+  border-left-color: #ffffff;
+}
+
+/* Large text mode support */
+.large-text .voice-controls {
+  font-size: 1.125rem;
+}
+
+.large-text .voice-controls__mode-btn,
+.large-text .voice-controls__record-btn,
+.large-text .voice-controls__replay-btn {
+  font-size: 1rem;
+  padding: 12px 20px;
+}
+
+.large-text .voice-controls__help-text {
+  font-size: 1rem;
+}
+
+/* Reduced motion support */
+.reduced-motion .voice-controls__record-btn,
+.reduced-motion .voice-controls__mode-btn,
+.reduced-motion .voice-controls__replay-btn {
+  transition: none;
+}
+
+.reduced-motion .voice-controls__spinner {
+  animation: none;
+}
+
+.reduced-motion .voice-controls__status-icon--pulse {
+  animation: none;
+}
+
+/* Enhanced focus indicators for keyboard navigation */
+.voice-controls button:focus {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.voice-controls input:focus {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Screen reader optimizations */
+.screen-reader-active .voice-controls__mode-icon,
+.screen-reader-active .voice-controls__replay-icon,
+.screen-reader-active .voice-controls__volume-icon {
+  /* Icons are marked as aria-hidden, so no special styling needed */
+}
+
+.screen-reader-active .voice-controls__transcript-text {
+  /* Enhanced live region styling for screen readers */
+  border: 1px solid transparent;
+}
+
+/* Visual indicators enhancement */
+.voice-controls__audio-level[role="progressbar"] {
+  position: relative;
+}
+
+.voice-controls__audio-level[role="progressbar"]::after {
+  content: attr(aria-valuenow) '%';
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Ensure proper contrast for confidence indicators */
+.voice-controls__confidence {
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.high-contrast .voice-controls__confidence {
+  background: #000000;
+  border: 1px solid currentColor;
+}/* Voice 
+Controls Header */
+.voice-controls__header {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.voice-controls__title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 4px 0;
+}
+
+.voice-controls__subtitle {
+  font-size: 14px;
+  color: #6c757d;
+  margin: 0;
+}
+
+/* Remove mode-related styles since we removed mode switching */
+.voice-controls__mode,
+.voice-controls__mode-btn,
+.voice-controls__mode-dropdown,
+.voice-controls__mode-option {
+  display: none !important;
+}

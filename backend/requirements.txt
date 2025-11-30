@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+websockets
+python-dotenv
+langchain
+langchain-google-genai
+pydantic
+httpx
+supabase
+chromadb
+google-cloud-speech
+google-cloud-texttospeech
